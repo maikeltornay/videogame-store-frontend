@@ -9,21 +9,22 @@ import Login from "./pages/Login";
 import Profile from "./pages/Profile";
 import Register from "./pages/Register";
 import Store from "./pages/Store";
+import ProtectedRoute from "./components/ProtectedRoute"
 
 function App() {
   
 
   return (
     <Provider store={store}>
-      //app with sotre and routes
+      {/* app with sotre and routes*/}
       <BrowserRouter>
         <Navbar />
-        //main routes
+        {/*main routes */}
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/login" element={<Login />} />
-            <Route path="/profile" element={<Profile />} />
+            <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} /> {/* Envolving profile with protection component*/}
             <Route path="/register" element={<Register />} />
             <Route path="/store" element={<Store />} />
           </Routes>
