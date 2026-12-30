@@ -36,7 +36,7 @@ const Register = () => {
 
   return <>
   <h1>Register</h1>
-    {error&&<p>{error}</p>}
+    {error&&<p>{error}</p>} {/*if we have a previous error we will see it*/}
   <form onSubmit={handleSubmit}>
   <input required type="text" placeholder="Username" value={username} onChange={(e)=>setUsername(e.target.value)}/>
   <input required type="email" placeholder="Email" value={email} onChange={(e)=>setEmail(e.target.value)}/>
